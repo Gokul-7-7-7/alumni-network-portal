@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: alumni-network-portal
+    runtime: node
+    plan: free
+    healthCheckPath: /api/health
+    buildCommand: npm ci --prefix frontend --include=dev && npm run build --prefix frontend && npm ci --prefix backend --include=dev && npm run build --prefix backend
+    startCommand: npm start --prefix backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: FRONTEND_DIST_DIR
+        value: ../frontend/dist
+      - key: STORAGE_PROVIDER
+        value: mongodb
+      - key: MONGO_MEMORY_FALLBACK
+        value: "false"
+      - key: REDIS_MEMORY_FALLBACK
+        value: "true"
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATA_ENCRYPTION_KEY
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
